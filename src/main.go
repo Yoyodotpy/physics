@@ -2,28 +2,29 @@ package main
 
 import (
 	"github.com/gogpu/gogpu"
-	"github.com/gogpu/gogpu/gmath"
 )
 
-var color uint32 = 0
+var app *gogpu.App
+var main_screen *screen
+
+const (
+	width  = 800
+	height = 600
+)
 
 func main() {
-	app := gogpu.NewApp(gogpu.DefaultConfig().
-		WithTitle("GoGPU Minimal Test").
-		WithSize(800, 600))
+	app = gogpu.NewApp(gogpu.DefaultConfig().
+		WithTitle("Physics Simulator").
+		WithSize(width, height))
 
-	go tick_color()
+	main_screen = init_screen(app, width, height)
 
-	app.OnDraw(func(dc *gogpu.Context) {
-		dc.ClearColor(gmath.Black)
-		dc.DrawTriangleColor(gmath.Hex(color))
-	})
-
+	app.OnDraw(draw)
 	app.Run()
 }
 
-func tick_color() {
-	for {
-		color++
+func checkerr(err error) {
+	if err != nil {
+		panic(err)
 	}
 }
