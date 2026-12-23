@@ -15,8 +15,8 @@ const (
 func main() {
 	app = gogpu.NewApp(gogpu.DefaultConfig().
 		WithTitle("Physics Simulator").
-		WithSize(width, height))
-
+		WithSize(width, height).
+		WithContinuousRender(true))
 	main_screen = init_screen(app, width, height)
 
 	app.OnDraw(draw)

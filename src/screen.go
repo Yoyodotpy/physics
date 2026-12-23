@@ -39,23 +39,15 @@ func (scr *screen) start_frame(dc *gogpu.Context) {
 }
 
 func (scr *screen) end_frame(dc *gogpu.Context) {
+	scr.canvas.MarkDirty()
 	scr.canvas.RenderTo(dc.AsTextureDrawer())
-}
-
-func (scr *screen) draw_triangle(vertices [3]vector, clr color.Color) {
-	scr.context.SetColor(clr)
-	scr.context.MoveTo(vertices[0].x, vertices[0].y)
-	scr.context.LineTo(vertices[1].x, vertices[1].y)
-	scr.context.LineTo(vertices[2].x, vertices[2].y)
-	scr.context.ClosePath()
-	scr.context.Fill()
 }
 
 func random_clr() color.Color {
 	cols := []uint8{
 		uint8(rand.IntN(50) + 200),
 		uint8(rand.IntN(50) + 50),
-		uint8(rand.IntN(50) + 50),
+		uint8(rand.IntN(50) + 100),
 	}
 	rand.Shuffle(3, func(i, j int) {
 		cols[i], cols[j] = cols[j], cols[i]
